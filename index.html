@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ImpreChile3D | Impresión 3D Personalizada — Longaví, Maule</title>
+  <meta name="description" content="Impresión 3D de precisión industrial en Longaví, Maule. Transformamos tus ideas en objetos reales con tecnología de última generación. Envíos a todo Chile." />
+  <meta name="keywords" content="impresión 3D, Longaví, Maule, Chile, prototipado, fabricación, industrial, 3D printing" />
+  <meta property="og:title" content="ImpreChile3D | Impresión 3D Personalizada" />
+  <meta property="og:description" content="Precisión industrial desde Longaví, Maule para todo Chile." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================
+       DESIGN TOKENS — Precision Core Dark Theme
+    =================================================== */
+    :root {
+      --surface:                 #101415;
+      --surface-dim:             #101415;
+      --surface-bright:          #363a3b;
+      --surface-container-lowest:#0b0f10;
+      --surface-container-low:   #191c1e;
+      --surface-container:       #1d2022;
+      --surface-container-high:  #272a2c;
+      --surface-container-highest:#323537;
+      --on-surface:              #e0e3e5;
+      --on-surface-variant:      #bbc9cf;
+      --inverse-surface:         #e0e3e5;
+      --inverse-on-surface:      #2d3133;
+      --outline:                 #859399;
+      --outline-variant:         #3c494e;
+      --surface-tint:            #47d6ff;
+      --primary:                 #a5e7ff;
+      --on-primary:              #003543;
+      --primary-container:       #00d2ff;
+      --on-primary-container:    #00566a;
+      --inverse-primary:         #00677f;
+      --secondary:               #b9c7e4;
+      --on-secondary:            #233148;
+      --secondary-container:     #3c4962;
+      --on-secondary-container:  #abb9d6;
+      --tertiary:                #cfddff;
+      --on-tertiary:             #20304f;
+      --tertiary-container:      #b1c1e7;
+      --on-tertiary-container:   #3f4f6f;
+      --error:                   #ffb4ab;
+      --on-error:                #690005;
+      --error-container:         #93000a;
+      --on-error-container:      #ffdad6;
+      --background:              #101415;
+      --on-background:           #e0e3e5;
+      --surface-variant:         #323537;
+
+      /* Spacing */
+      --space-base:        8px;
+      --space-gutter:      24px;
+      --space-margin-mobile: 16px;
+      --space-margin-desktop: 48px;
+      --space-section-gap: 120px;
+      --container-max:     1280px;
+
+      /* Radii */
+      --radius-sm:    0.125rem;
+      --radius:       0.25rem;
+      --radius-md:    0.375rem;
+      --radius-lg:    0.5rem;
+      --radius-xl:    0.75rem;
+      --radius-full:  9999px;
+
+      /* Typography */
+      --font-display:  'Montserrat', sans-serif;
+      --font-body:     'Inter', sans-serif;
+      --font-label:    'Geist Mono', monospace;
+    }
+
+    /* ===================================================
+       RESET & BASE
+    =================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--background);
+      color: var(--on-background);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ===================================================
+       UTILITY CLASSES
+    =================================================== */
+    .container {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--space-margin-desktop);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    /* Technical dot-grid */
+    .tech-grid {
+      background-image: radial-gradient(circle, rgba(35,53,84,0.8) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
+    }
+
+    /* ===================================================
+       HEADER / NAV
+    =================================================== */
+    #site-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem var(--space-margin-desktop);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      transition: padding 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    #site-header.scrolled {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      background-color: rgba(16,20,21,0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span { color: var(--primary-container); }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav.main-nav a {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      color: var(--primary);
+    }
+
+    nav.main-nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--primary);
+      border-radius: var(--radius-full);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-icon:hover { color: var(--primary); }
+    .btn-icon:active { transform: scale(0.9); }
+
+    /* Cart badge */
+    .cart-wrapper { position: relative; }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 16px;
+      height: 16px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 0 18px rgba(0,210,255,0.25);
+    }
+
+    .btn-whatsapp:hover { filter: brightness(1.1); }
+    .btn-whatsapp:active { transform: scale(0.95); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--on-surface);
+      border-radius: var(--radius-full);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background-color: rgba(11,15,16,0.97);
+      backdrop-filter: blur(16px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      transition: color 0.2s ease;
+    }
+
+    .mobile-nav a:hover { color: var(--primary); }
+
+    /* ===================================================
+       HERO SECTION
+    =================================================== */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.05);
+      animation: slowZoom 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.0); }
+      to   { transform: scale(1.08); }
+    }
+
+    .hero-bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,25,47,0.88) 0%,
+        rgba(10,25,47,0.72) 40%,
+        rgba(16,20,21,0.98) 100%
+      );
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding-inline: var(--space-margin-mobile);
+      max-width: 880px;
+      margin-inline: auto;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(165,231,255,0.3);
+      border-radius: var(--radius-full);
+      background-color: rgba(165,231,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-chip span {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .hero-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-container);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.75); }
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--primary-container);
+    }
+
+    .hero-h1 em.glow-text { text-shadow: 0 0 24px rgba(0,210,255,0.4); }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: rgba(187,201,207,0.85);
+      margin-bottom: 3rem;
+      max-width: 580px;
+      margin-inline: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-gutter);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 1rem 2.5rem;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 0 22px rgba(0,210,255,0.2);
+    }
+
+    .btn-primary:hover { transform: scale(1.04); filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      padding: 1rem 2.5rem;
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover { background-color: rgba(165,231,255,0.08); }
+    .btn-ghost:active { transform: scale(0.96); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.45;
+    }
+
+    .scroll-label {
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      color: var(--on-surface-variant);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--primary-container), transparent);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 0.45; }
+      50% { transform: scaleY(0.7); opacity: 0.2; }
+    }
+
+    /* ===================================================
+       STATS STRIP
+    =================================================== */
+    #stats {
+      background-color: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 2rem var(--space-margin-desktop);
+    }
+
+    .stats-grid {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-gutter);
+      text-align: center;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem;
+      border-right: 1px solid var(--outline-variant);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-container);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* ===================================================
+       FEATURES — BENTO GRID
+    =================================================== */
+    #features {
+      padding-block: var(--space-section-gap);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    /* Bento */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-gutter);
+    }
+
+    .bento-card {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(0,210,255,0.05), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .bento-card:hover { border-color: rgba(165,231,255,0.45); transform: translateY(-2px); }
+    .bento-card:hover::before { opacity: 1; }
+
+    .bento-card.span-7 { grid-column: span 7; }
+    .bento-card.span-5 { grid-column: span 5; }
+    .bento-card.span-4 { grid-column: span 4; }
+
+    /* Mini bento pair */
+    .bento-col-5 {
+      grid-column: span 5;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--space-gutter);
+    }
+
+    .bento-card.mini {
+      padding: 1.75rem;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      color: var(--primary-container);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .card-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      max-width: 400px;
+    }
+
+    .card-image-wrap {
+      margin-top: 1.5rem;
+      height: 240px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .bento-card:hover .card-image-wrap img { transform: scale(1.06); }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card-headline {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .progress-bar {
+      margin-top: 1.25rem;
+      height: 2px;
+      background-color: var(--outline-variant);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-container);
+      border-radius: var(--radius-full);
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ===================================================
+       SERVICES SECTION
+    =================================================== */
+    #services {
+      padding-block: var(--space-section-gap);
+      background-color: var(--surface-container-low);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-gutter);
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-color: rgba(165,231,255,0.4);
+      transform: translateY(-3px);
+    }
+
+    .service-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background-color: rgba(0,210,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon-wrap .material-symbols-outlined {
+      color: var(--primary-container);
+      font-size: 1.5rem;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background-color: rgba(165,231,255,0.08);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(165,231,255,0.15);
+    }
+
+    /* ===================================================
+       PROCESS SECTION
+    =================================================== */
+    #process {
+      padding-block: var(--space-section-gap);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: calc(12.5% + 24px);
+      right: calc(12.5% + 24px);
+      height: 1px;
+      background: linear-gradient(to right, var(--primary-container), rgba(165,231,255,0.1));
+      z-index: 0;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary-container);
+      margin-bottom: 1.5rem;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .step:hover .step-number {
+      border-color: var(--primary-container);
+      background-color: rgba(0,210,255,0.08);
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 0.75rem;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* ===================================================
+       CONTACT / CTA
+    =================================================== */
+    #contact {
+      padding-block: var(--space-section-gap);
+      background-color: var(--surface-container-low);
+    }
+
+    .cta-card {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(ellipse at top right, rgba(0,210,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-eyebrow {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .form-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .form-input,
+    .form-textarea {
+      background-color: var(--surface-container-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--outline); }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary-container);
+      box-shadow: 0 0 0 3px rgba(0,210,255,0.12);
+    }
+
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      padding: 0.875rem 2rem;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      align-self: flex-start;
+      box-shadow: 0 0 16px rgba(0,210,255,0.2);
+    }
+
+    .btn-submit:hover { filter: brightness(1.1); }
+    .btn-submit:active { transform: scale(0.97); }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    #site-footer {
+      background-color: var(--surface-container-lowest);
+      border-top: 1px solid var(--outline-variant);
+      padding: 3rem var(--space-margin-desktop) 1.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin-top: 1rem;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover { color: var(--primary); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      opacity: 0.6;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .social-btn .material-symbols-outlined { font-size: 1.25rem; }
+
+    /* ===================================================
+       FLOATING ACTION
+    =================================================== */
+    #fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+    }
+
+    .fab-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background-color: rgba(10,25,47,0.9);
+      border: 1px solid rgba(165,231,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fab-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(165,231,255,0.08);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .fab-btn:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(0,210,255,0.2); }
+    .fab-btn:hover::before { opacity: 1; }
+    .fab-btn:active { transform: scale(0.95); }
+
+    .fab-btn .material-symbols-outlined { color: var(--on-surface); font-size: 1.75rem; }
+
+    /* ===================================================
+       RESPONSIVE
+    =================================================== */
+    @media (max-width: 1024px) {
+      .bento-card.span-7 { grid-column: span 12; }
+      .bento-col-5 { grid-column: span 12; grid-template-rows: auto auto; grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --space-margin-desktop: 20px;
+        --space-section-gap: 64px;
+      }
+
+      #site-header { padding-inline: var(--space-margin-mobile); }
+
+      nav.main-nav,
+      .header-actions .btn-whatsapp { display: none; }
+
+      .hamburger { display: flex; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--outline-variant); }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--outline-variant); }
+      .stat-item:last-child { border-bottom: none; }
+
+      .bento-col-5 { grid-template-columns: 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .process-steps::before { display: none; }
+
+      .cta-card {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+      }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .container { padding-inline: var(--space-margin-mobile); }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================
+       ANIMATIONS — Intersection Observer
+    =================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header id="site-header">
+    <a href="#" class="brand-logo" id="logo-link" aria-label="ImpreChile3D Inicio">
+      <!-- SVG Logo inline -->
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="36" height="36" rx="6" fill="rgba(0,210,255,0.12)"/>
+        <path d="M8 26L18 10L28 26" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 21H24" stroke="#00d2ff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2" fill="#a5e7ff"/>
+      </svg>
+      <span class="brand-name">Impre<span>Chile</span>3D</span>
+    </a>
+
+    <nav class="main-nav" id="desktop-nav" aria-label="Navegación principal">
+      <a href="#" class="active" id="nav-inicio">Inicio</a>
+      <a href="#about" id="nav-quienes">Quiénes Somos</a>
+      <a href="#services" id="nav-catalogo">Catálogo</a>
+      <a href="#services" id="nav-promo">Promociones</a>
+      <a href="#contact" id="nav-contacto">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-icon cart-wrapper" id="cart-btn" aria-label="Carrito de compras">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" aria-label="0 items">0</span>
+      </button>
+
+      <a href="https://wa.me/56900000000" class="btn-whatsapp" id="whatsapp-header" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">chat</span>
+        WhatsApp
+      </a>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+    <a href="#" id="mob-inicio">Inicio</a>
+    <a href="#about" id="mob-quienes">Quiénes Somos</a>
+    <a href="#services" id="mob-catalogo">Catálogo</a>
+    <a href="#contact" id="mob-contacto">Contacto</a>
+    <a href="https://wa.me/56900000000" id="mob-whatsapp" target="_blank" rel="noopener noreferrer" style="color: var(--primary-container);">WhatsApp ↗</a>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <main>
+    <section id="hero" aria-label="Sección principal">
+      <!-- Background -->
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          class="hero-bg-img"
+          src="assets/lab_background.png"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-bg-grid tech-grid"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-chip" aria-label="Subtítulo: Precisión Industrial Maule">
+          <div class="hero-chip-dot" aria-hidden="true"></div>
+          <span>Precisión Industrial Maule</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Impresión 3D <em class="glow-text">Personalizada</em><br>al Alcance de Todos
+        </h1>
+
+        <p class="hero-sub">
+          Desde Longaví, Maule, para todo Chile. Transformamos tus ideas en objetos reales con precisión y calidad artesanal para aplicaciones industriales, prototipado y diseño creativo.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-catalog-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            Ver Catálogo
+          </button>
+          <button class="btn-ghost" id="hero-quote-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Pedir Cotización
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-label">SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATS
+    ============================================================ -->
+    <section id="stats" aria-label="Estadísticas">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-value" id="counter-projects">+500</span>
+          <span class="stat-label">Proyectos entregados</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Garantía de calidad</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-value">48h</span>
+          <span class="stat-label">Tiempo de entrega mín.</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-value">+15</span>
+          <span class="stat-label">Materiales disponibles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES — BENTO GRID
+    ============================================================ -->
+    <section id="about" aria-label="Características principales">
+      <div id="features" class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Por qué elegirnos</span>
+          <h2 class="section-title">Tecnología de punta, resultados reales</h2>
+          <p class="section-subtitle">Combinamos maquinaria de última generación con experiencia artesanal para garantizar la pieza perfecta en cada impresión.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Main card -->
+          <div class="bento-card span-7 reveal">
+            <div>
+              <span class="material-symbols-outlined card-icon">precision_manufacturing</span>
+              <h3 class="card-title">Fabricación de Alta Definición</h3>
+              <p class="card-body">Utilizamos tecnología de última generación para garantizar acabados perfectos en cada pieza. Resolución de capa de hasta 50 micrones para detalles precisos.</p>
+            </div>
+            <div class="card-image-wrap">
+              <img
+                src="assets/printer_nozzle.png"
+                alt="Detalle macro de cabezal de impresora 3D con filamento cyan extruído"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Right column mini cards -->
+          <div class="bento-col-5">
+            <div class="bento-card mini reveal reveal-delay-1" id="location-card">
+              <div>
+                <span class="card-label">Ubicación</span>
+                <p class="card-headline">Longaví, Maule</p>
+                <div class="progress-bar">
+                  <div class="progress-fill" data-width="70%" style="width:0%"></div>
+                </div>
+                <p style="font-size:0.8rem; color: var(--on-surface-variant); margin-top:0.75rem;">Cobertura regional en expansión</p>
+              </div>
+            </div>
+
+            <div class="bento-card mini reveal reveal-delay-2" id="logistics-card">
+              <div>
+                <span class="card-label">Logística</span>
+                <p class="card-headline">Envíos a Todo Chile</p>
+                <p style="font-size:0.875rem; color: var(--on-surface-variant); margin-top:0.75rem; line-height:1.5;">Seguimiento en tiempo real. Packaging protegido para piezas delicadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES
+    ============================================================ -->
+    <section id="services" aria-label="Servicios">
+      <div class="container" style="padding-block: var(--space-section-gap);">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nuestros servicios</span>
+          <h2 class="section-title">Todo lo que necesitas en impresión 3D</h2>
+          <p class="section-subtitle">Desde prototipos rápidos hasta series de producción, cubrimos todas las etapas de tu proyecto.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">deployed_code</span>
+            </div>
+            <h3 class="service-name">Prototipado Rápido</h3>
+            <p class="service-desc">Convierte tu diseño CAD en un prototipo físico funcional en 24–48 horas. Ideal para validar diseños antes de producción.</p>
+            <div class="service-tags">
+              <span class="tag">FDM</span>
+              <span class="tag">Resina</span>
+              <span class="tag">PLA/PETG</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">settings_suggest</span>
+            </div>
+            <h3 class="service-name">Piezas Industriales</h3>
+            <p class="service-desc">Fabricación de componentes funcionales con materiales técnicos de alta resistencia para aplicaciones industriales y mecánicas.</p>
+            <div class="service-tags">
+              <span class="tag">ABS</span>
+              <span class="tag">Nylon</span>
+              <span class="tag">ASA</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">architecture</span>
+            </div>
+            <h3 class="service-name">Diseño Creativo</h3>
+            <p class="service-desc">Figuras, maquetas arquitectónicas, arte y decoración personalizada. Sin límites de geometría ni complejidad.</p>
+            <div class="service-tags">
+              <span class="tag">Multicolor</span>
+              <span class="tag">Resina</span>
+              <span class="tag">TPU</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">edit_document</span>
+            </div>
+            <h3 class="service-name">Diseño CAD</h3>
+            <p class="service-desc">¿No tienes el archivo? Nuestro equipo modela tu idea desde cero o adapta diseños existentes para impresión 3D.</p>
+            <div class="service-tags">
+              <span class="tag">Fusion 360</span>
+              <span class="tag">Blender</span>
+              <span class="tag">SolidWorks</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">local_shipping</span>
+            </div>
+            <h3 class="service-name">Envío a Domicilio</h3>
+            <p class="service-desc">Despacho a todo Chile con embalaje especializado. Tracking en tiempo real y seguro de transporte incluido.</p>
+            <div class="service-tags">
+              <span class="tag">Starken</span>
+              <span class="tag">Chilexpress</span>
+              <span class="tag">Correos</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon-wrap">
+              <span class="material-symbols-outlined">support_agent</span>
+            </div>
+            <h3 class="service-name">Asesoría Técnica</h3>
+            <p class="service-desc">Te orientamos en la elección de material, resolución y acabado óptimos para tu proyecto específico.</p>
+            <div class="service-tags">
+              <span class="tag">Gratis</span>
+              <span class="tag">WhatsApp</span>
+              <span class="tag">Rápido</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROCESS
+    ============================================================ -->
+    <section id="process" class="container" aria-label="Proceso de trabajo">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Proceso</span>
+        <h2 class="section-title">De tu idea a tu mano en 4 pasos</h2>
+      </div>
+
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Cotización</h3>
+          <p class="step-desc">Envíanos tu archivo STL o descripción. Respondemos en menos de 2 horas.</p>
+        </div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Validación</h3>
+          <p class="step-desc">Revisamos geometría, material y configuramos los parámetros óptimos.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Impresión</h3>
+          <p class="step-desc">Producción con control de calidad en cada capa. Te notificamos el avance.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Entrega</h3>
+          <p class="step-desc">Despacho el mismo día o retiro en Longaví. Pieza perfecta garantizada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT / CTA
+    ============================================================ -->
+    <section id="contact" aria-label="Contacto y cotización">
+      <div class="container" style="padding-block: var(--space-section-gap);">
+        <div class="cta-card reveal">
+          <div>
+            <span class="cta-eyebrow">Contacto</span>
+            <h2 class="cta-title">¿Listo para imprimir tu idea?</h2>
+            <p class="cta-body">Escríbenos y recibe tu cotización sin costo en menos de 2 horas. Atendemos proyectos de todos los tamaños, desde una pieza hasta producciones en serie.</p>
+            <div class="cta-actions">
+              <a href="https://wa.me/56900000000" class="btn-primary" id="cta-whatsapp" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                <span class="material-symbols-outlined" style="font-size:1.1rem;">chat</span>
+                WhatsApp directo
+              </a>
+              <a href="mailto:contacto@imprechile3d.cl" class="btn-ghost" id="cta-email" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                <span class="material-symbols-outlined" style="font-size:1.1rem;">mail</span>
+                Enviar email
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="form-name">Nombre</label>
+              <input class="form-input" type="text" id="form-name" name="name" placeholder="Tu nombre completo" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-email">Email</label>
+              <input class="form-input" type="email" id="form-email" name="email" placeholder="correo@ejemplo.cl" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-message">Mensaje</label>
+              <textarea class="form-textarea" id="form-message" name="message" placeholder="Describe tu proyecto o adjunta el archivo STL..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="form-submit">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="site-footer" aria-label="Pie de página">
+    <div class="footer-top" style="max-width:var(--container-max); margin-inline:auto;">
+      <div class="footer-brand">
+        <a href="#" class="brand-logo" aria-label="ImpreChile3D inicio">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:32px;height:32px;">
+            <rect width="36" height="36" rx="6" fill="rgba(0,210,255,0.12)"/>
+            <path d="M8 26L18 10L28 26" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 21H24" stroke="#00d2ff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="10" r="2" fill="#a5e7ff"/>
+          </svg>
+          <span class="brand-name">Impre<span>Chile</span>3D</span>
+        </a>
+        <p>Impresión 3D de precisión industrial desde Longaví, Maule. Transformamos ideas en realidad con tecnología de vanguardia.</p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Servicios</p>
+        <div class="footer-links">
+          <a href="#services" id="footer-prototipado">Prototipado rápido</a>
+          <a href="#services" id="footer-industrial">Piezas industriales</a>
+          <a href="#services" id="footer-cad">Diseño CAD</a>
+          <a href="#services" id="footer-creativo">Diseño creativo</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Empresa</p>
+        <div class="footer-links">
+          <a href="#about" id="footer-about">Quiénes somos</a>
+          <a href="#process" id="footer-process">Proceso</a>
+          <a href="#contact" id="footer-contact">Contacto</a>
+          <a href="#" id="footer-blog">Blog</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Contacto</p>
+        <div class="footer-links">
+          <a href="https://wa.me/56900000000" id="footer-whatsapp" target="_blank" rel="noopener noreferrer">+56 9 0000 0000</a>
+          <a href="mailto:contacto@imprechile3d.cl" id="footer-email">contacto@imprechile3d.cl</a>
+          <span style="font-size:0.875rem; color: var(--on-surface-variant);">Longaví, Maule, Chile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="max-width:var(--container-max); margin-inline:auto;">
+      <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+        <a href="#" id="footer-privacy" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); opacity:0.7; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Privacidad</a>
+        <a href="#" id="footer-terms" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); opacity:0.7; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Términos</a>
+        <a href="#" id="footer-support" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); opacity:0.7; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Soporte</a>
+      </div>
+      <p class="footer-copy">© 2024 ImpreChile3D. Industrial Precision. Todos los derechos reservados.</p>
+      <div class="footer-socials">
+        <button class="social-btn" id="social-share" aria-label="Compartir">
+          <span class="material-symbols-outlined">share</span>
+        </button>
+        <button class="social-btn" id="social-location" aria-label="Ubicación">
+          <span class="material-symbols-outlined">location_on</span>
+        </button>
+        <button class="social-btn" id="social-instagram" aria-label="Instagram">
+          <span class="material-symbols-outlined">photo_camera</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <div id="fab">
+    <a href="https://wa.me/56900000000" class="fab-btn" id="fab-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+      <span class="material-symbols-outlined">chat</span>
+    </a>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    // ── Header scroll effect ──────────────────────────────────────
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // ── Hamburger / mobile nav ────────────────────────────────────
+    const hamburger = document.getElementById('hamburger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      if (isOpen) {
+        mobileNav.removeAttribute('hidden');
+        mobileNav.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileNav.classList.remove('open');
+        mobileNav.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileNav.classList.remove('open');
+        mobileNav.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Intersection Observer — reveal & progress bars ───────────
+    const reveals = document.querySelectorAll('.reveal');
+    const progressFills = document.querySelectorAll('.progress-fill');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Progress bar observer
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const width = target.getAttribute('data-width') || '70%';
+          target.style.width = width;
+          barObserver.unobserve(target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    progressFills.forEach(bar => barObserver.observe(bar));
+
+    // ── Active nav link on scroll ──────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav.main-nav a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const id = entry.target.getAttribute('id');
+          const active = document.querySelector(`nav.main-nav a[href="#${id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    // ── Contact form ──────────────────────────────────────────────
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name  = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const msg   = document.getElementById('form-message').value.trim();
+
+      if (!name || !email || !msg) {
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+
+      // Build WhatsApp pre-filled message
+      const text = encodeURIComponent(`Hola ImpreChile3D! Soy ${name} (${email}).\n\n${msg}`);
+      window.open(`https://wa.me/56900000000?text=${text}`, '_blank', 'noopener,noreferrer');
+      form.reset();
+    });
+
+    // ── Animated counter ─────────────────────────────────────────
+    function animateCounter(el, target, suffix, duration) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { start = target; clearInterval(timer); }
+        el.textContent = '+' + Math.round(start) + suffix;
+      }, 16);
+    }
+
+    const counterEl = document.getElementById('counter-projects');
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        animateCounter(counterEl, 500, '', 1800);
+        counterObserver.unobserve(counterEl);
+      }
+    }, { threshold: 0.6 });
+
+    counterObserver.observe(counterEl);
+  </script>
+</body>
+</html>
